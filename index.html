@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" class="no-touch">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selvaganapathy R — Full-Stack Web Developer & AI Builder</title>
+    <meta
+      name="description"
+      content="Portfolio of Selvaganapathy R — Full-Stack Web Developer & AI Builder. 2nd-year B.E. CSE student open to remote internships."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 40'%3E%3Cpath d='M5 4 H31 V20 C31 30 18 36 18 36 C18 36 5 30 5 20 Z' fill='%23e8e8e8' stroke='%23030303' stroke-width='2'/%3E%3Cpath d='M18 4 V36 M10 14 H26 M10 22 H21' stroke='%23e50914' stroke-width='2'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="bg--grey">
+    <!-- Single Full-Viewport WebGL Canvas -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Preloader (Decoded 12-Col Layout) -->
+    <div class="introLoader" id="introLoader" aria-hidden="false">
+      <div class="gridWrapper padding rowGap introLoader__wrapper">
+        <div class="introLoader__logo">
+          <svg
+            class="monogram"
+            viewBox="0 0 36 40"
+            width="24"
+            height="27"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <mask id="logo-mask">
+                <rect id="logo-mask-rect" x="0" y="0" width="36" height="40" fill="#fff" />
+              </mask>
+            </defs>
+            <g mask="url(#logo-mask)" stroke="currentColor" stroke-width="1.45">
+              <path d="M5 4 H31 V20 C31 30 18 36 18 36 C18 36 5 30 5 20 Z" />
+              <path d="M18 4 V36" />
+              <path d="M10 14 H26" />
+              <path d="M10 22 H21" />
+            </g>
+          </svg>
+          <span class="introLoader__wordmark">SELVAGANAPATHY R</span>
+        </div>
+
+        <div class="introLoader__progressWrapper">
+          <div class="introLoader__progressBar" aria-hidden="true">
+            <div class="introLoader__progressFill" id="loaderBar"></div>
+          </div>
+          <p class="introLoader__baseline" id="loaderTagline">
+            Full-Stack Web Developer &amp; AI Builder
+          </p>
+        </div>
+
+        <div class="introLoader__right">
+          <span class="introLoader__counter" id="loaderCounter">0</span>
+          <span class="introLoader__scrollDown" id="loaderScrollCue">Scroll down</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Corner HUD -->
+    <header class="headerBlock hidden" id="headerBlock">
+      <nav class="headerBlock__menu" aria-label="Primary Navigation">
+        <button
+          type="button"
+          class="navButton"
+          id="menuToggleBtn"
+          aria-expanded="false"
+          aria-controls="menuOverlay"
+        >
+          <span class="navButton__label" id="menuToggleLabel">Menu</span>
+          <span class="navButton__logo" aria-hidden="true">
+            <svg viewBox="0 0 36 40" width="16" height="18" fill="none">
+              <path
+                d="M5 4 H31 V20 C31 30 18 36 18 36 C18 36 5 30 5 20 Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <path d="M18 4 V36 M10 14 H26 M10 22 H21" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="projectsBttnWrapper hidden" id="projectsHud">
+      <a href="#work" class="projectsBttn" id="hudWorkLink" data-cursor="Explore">
+        <span class="wrapper__text">See all projects</span>
+        <canvas class="dotsIconCanvas" id="dotsIconCanvas" width="44" height="44" aria-hidden="true"></canvas>
+      </a>
+    </div>
+
+    <div class="soundWrapper hidden" id="statusHud">
+      <button
+        type="button"
+        class="statusHud"
+        id="statusHudBtn"
+        aria-label="Open to internships — jump to contact"
+      >
+        <span class="statusHud__label">Available</span>
+        <span class="statusHud__dot" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Full-Screen Dark Menu Overlay -->
+    <aside class="menuOverlay" id="menuOverlay" aria-hidden="true">
+      <div class="menuOverlay__inner">
+        <nav class="menuOverlay__nav" aria-label="Full screen menu">
+          <a href="#hero" class="menuLink" data-target="#hero">Home</a>
+          <a href="#about" class="menuLink" data-target="#about">About</a>
+          <a href="#work" class="menuLink" data-target="#work">Work</a>
+          <a href="#skills" class="menuLink" data-target="#skills">Skills</a>
+          <a href="#contact" class="menuLink" data-target="#contact">Contact</a>
+        </nav>
+        <div class="menuOverlay__bottom">
+          <a href="mailto:rselva1204@gmail.com" class="ctaButton ctaButton--white">
+            <span class="text">Open to internships · rselva1204@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Custom Dual-Layer Cursor & 3-Dot Scroll Cursor (Desktop Only) -->
+    <div class="cursor hidden" id="customCursor" aria-hidden="true">
+      <div class="cursor__follow" id="cursorFollow">
+        <span class="cursor__dot"></span>
+      </div>
+      <div class="cursor__ease" id="cursorEase">
+        <span class="cursor__ring"></span>
+        <span class="cursor__text" id="cursorText"></span>
+      </div>
+    </div>
+
+    <div class="scrollCursor" id="scrollCursor" aria-hidden="true">
+      <span class="scrollCursor__dot"></span>
+      <span class="scrollCursor__dot"></span>
+      <span class="scrollCursor__dot"></span>
+    </div>
+
+    <!-- Main Smooth-Scroll Document Flow -->
+    <main class="page homePage" id="mainPage">
+      <div class="page__wrapper">
+        <!-- 1. HERO -->
+        <section class="hero" id="hero" data-theme="light">
+          <div class="gridWrapper padding wrapper">
+            <h1 class="hero__text1" id="heroHeadline">
+              Selvaganapathy R — crafting web experiences with code and AI.
+            </h1>
+            <div class="hero__meta">
+              <div class="hero__status">
+                <span class="statusPulse" aria-hidden="true"></span>
+                <span>Open to internships</span>
+              </div>
+              <span class="hero__scrollHint">Scroll to explore</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ABOUT / APPROACH -->
+        <section class="aboutSection" id="about" data-theme="light">
+          <div class="gridWrapper padding">
+            <div class="aboutSection__inner">
+              <p class="sectionEyebrow">
+                <span class="eyebrowHairline" aria-hidden="true"></span>
+                About
+              </p>
+              <h2 class="aboutSection__statement" id="aboutStatement">
+                2nd-year B.E. CSE student at Francis Xavier Engineering College, Tirunelveli —
+                building full-stack web applications and AI-powered tools, available immediately for
+                remote internships.
+              </h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SELECTED WORK (6 Staggered 12-Col Panels) -->
+        <section class="workSection" id="work" data-theme="light">
+          <!-- 01. WelfareX (Featured Largest) -->
+          <article class="projectBlock projectBlock--featured" data-project-index="0">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__2 width__7 mediaRatio--featured"
+                data-cursor="Discover"
+                data-webgl-project="0"
+                aria-label="WelfareX — full-stack workers' welfare smart assistant (opens GitHub)"
+              >
+                <span class="sr-only">WelfareX visual canvas</span>
+              </a>
+              <div class="mediaBlock__text position__10 width__3 offsetY__positive_small">
+                <p class="projectBlurb">
+                  WelfareX — full-stack workers’ welfare smart assistant built with React and Flask.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">WelfareX</span>
+                  <span class="type">Full-Stack · React + Flask</span>
+                </a>
+                <p class="projectMetaDesktop">Full-Stack · React + Flask</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. ZEURALABZ -->
+          <article class="projectBlock" data-project-index="1">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <div class="mediaBlock__text position__2 width__3 offsetY__center">
+                <p class="projectBlurb">
+                  ZEURALABZ — modular UI component library engineered for clean interfaces.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">ZEURALABZ</span>
+                  <span class="type">UI Component Library</span>
+                </a>
+                <p class="projectMetaDesktop">UI Component Library</p>
+              </div>
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__6 width__6 mediaRatio--landscape"
+                data-cursor="Discover"
+                data-webgl-project="1"
+                aria-label="ZEURALABZ — UI component library (opens GitHub)"
+              >
+                <span class="sr-only">ZEURALABZ visual canvas</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 03. Chaos Beyond the Truth -->
+          <article class="projectBlock" data-project-index="2">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__7 width__4 mediaRatio--portrait portrait"
+                data-cursor="Discover"
+                data-webgl-project="2"
+                aria-label="Chaos Beyond the Truth — interactive mythological web experience (opens GitHub)"
+              >
+                <span class="sr-only">Chaos Beyond the Truth visual canvas</span>
+              </a>
+              <div class="mediaBlock__text position__3 width__3 offsetY__center">
+                <p class="projectBlurb">
+                  Chaos Beyond the Truth — interactive mythological web experience.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">Chaos Beyond the Truth</span>
+                  <span class="type">Web Experience</span>
+                </a>
+                <p class="projectMetaDesktop">Web Experience</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Aurelia Hotel -->
+          <article class="projectBlock" data-project-index="3">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__3 width__6 mediaRatio--landscape"
+                data-cursor="Discover"
+                data-webgl-project="3"
+                aria-label="Aurelia Hotel — boutique resort booking experience (opens GitHub)"
+              >
+                <span class="sr-only">Aurelia Hotel visual canvas</span>
+              </a>
+              <div class="mediaBlock__text position__10 width__3 offsetY__positive_small">
+                <p class="projectBlurb">
+                  Aurelia Hotel — boutique resort &amp; booking web experience.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">Aurelia Hotel</span>
+                  <span class="type">Boutique Resort</span>
+                </a>
+                <p class="projectMetaDesktop">Boutique Resort</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. God's Own Country Kitchen -->
+          <article class="projectBlock" data-project-index="4">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <div class="mediaBlock__text position__2 width__3 offsetY__center">
+                <p class="projectBlurb">
+                  God’s Own Country Kitchen — atmospheric dining experience site.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">God's Own Country Kitchen</span>
+                  <span class="type">Dining Experience</span>
+                </a>
+                <p class="projectMetaDesktop">Dining Experience</p>
+              </div>
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__7 width__5 mediaRatio--square"
+                data-cursor="Discover"
+                data-webgl-project="4"
+                aria-label="God's Own Country Kitchen — dining experience site (opens GitHub)"
+              >
+                <span class="sr-only">God's Own Country Kitchen visual canvas</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 06. AutoFilter Bot -->
+          <article class="projectBlock" data-project-index="5">
+            <div class="gridWrapper padding mediaBlock__grid">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mediaBlock__media position__2 width__6 mediaRatio--landscape"
+                data-cursor="Discover"
+                data-webgl-project="5"
+                aria-label="AutoFilter Bot — Telegram automation bot (opens GitHub)"
+              >
+                <span class="sr-only">AutoFilter Bot visual canvas</span>
+              </a>
+              <div class="mediaBlock__text position__9 width__3 offsetY__center">
+                <p class="projectBlurb">
+                  AutoFilter Bot — intelligent Telegram automation &amp; filtering bot.
+                </p>
+                <a
+                  href="https://github.com/rselva1202"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text__mobileLink"
+                >
+                  <span class="title">AutoFilter Bot</span>
+                  <span class="type">Telegram Automation</span>
+                </a>
+                <p class="projectMetaDesktop">Telegram Automation</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. SKILLS (Strictly 8 Skills, Editorial Hairline List) -->
+        <section class="skillsSection" id="skills" data-theme="light">
+          <div class="gridWrapper padding">
+            <div class="skillsSection__header">
+              <p class="sectionEyebrow">
+                <span class="eyebrowHairline" aria-hidden="true"></span>
+                Core Stack
+              </p>
+            </div>
+            <ul class="skillsList" aria-label="Technical Skills">
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">HTML</span><span class="skillsList__num">01</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">CSS</span><span class="skillsList__num">02</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">JavaScript</span><span class="skillsList__num">03</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">React</span><span class="skillsList__num">04</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">Python</span><span class="skillsList__num">05</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">Flask</span><span class="skillsList__num">06</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">SQL</span><span class="skillsList__num">07</span></li>
+              <li class="skillsList__item"><span class="skillsList__dot" aria-hidden="true"></span><span class="skillsList__name">Git</span><span class="skillsList__num">08</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 5. ARCHIVE TRANSITION + DARK BOTANICAL FOOTER -->
+        <footer class="footer" id="contact">
+          <div class="gridWrapper padding footer__projects" id="footerTransition">
+            <div class="footer__projectsCtaWrapper">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__projectsCta"
+                data-after="(6)"
+                data-cursor="GitHub"
+              >
+                See all projects
+              </a>
+            </div>
+          </div>
+
+          <div class="gridWrapper padding footer__contacts" id="footerContacts" data-theme="dark">
+            <div class="footer__emailBlock">
+              <p class="footer__eyebrow">Let’s build something</p>
+              <button
+                type="button"
+                class="footer__emailBtn"
+                id="copyEmailBtn"
+                data-email="rselva1204@gmail.com"
+                data-cursor="Copy"
+              >
+                rselva1204@gmail.com
+              </button>
+              <span class="footer__copyHint" id="copyEmailHint">Copy to clipboard</span>
+            </div>
+
+            <div class="footer__address">
+              <p>SELVAGANAPATHY R · <span id="footerYear">2026</span></p>
+              <p>Tirunelveli, Tamil Nadu · Available remotely</p>
+            </div>
+
+            <div class="footer__leftStatus">
+              <span class="statusPulse" aria-hidden="true"></span>
+              <span>Open to internships</span>
+            </div>
+
+            <div class="footer__networks">
+              <a
+                href="https://github.com/rselva1202"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="basicButton"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/selva-ganapathy-r"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="basicButton"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
